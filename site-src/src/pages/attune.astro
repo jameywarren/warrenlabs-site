@@ -44,6 +44,7 @@ const attuneApp = {
     'Fix by ear: a probe tone finds what sticks out or sounds missing',
     'Six headphones, all measured in-house on our own rig',
     'Import your own measurements (CSV, AutoEq, squig), free, always',
+    'Load an AutoEq or Equalizer APO ParametricEQ preset, from a file or pasted, free, and compare it blind against stock',
     'Separate left and right EQ bands, and probing one ear at a time',
     'EQ export as a standard AutoEq file, including your tone and EQ bands: phone, DAP or dongle',
   ],
@@ -80,7 +81,7 @@ const faq: [string, string][] = [
   ],
   [
     'Can I use Attune with AutoEq files?',
-    'Both ways. Import an AutoEq-format measurement free, and with Pro export your tuning as a standard AutoEq file, tone and EQ bands included.',
+    'Three ways. Load an AutoEq ParametricEQ preset, from the file or by pasting its lines, and compare it blind against stock at the same loudness. Import an AutoEq-format measurement and Attune voice-matches to it. Both are free. With Pro, export your tuning as a standard AutoEq file, tone and EQ bands included.',
   ],
 ];
 
@@ -363,7 +364,7 @@ const faqPage = {
         <div class="card">
           <div class="n">02</div>
           <h3>Yours isn&rsquo;t listed? Import it</h3>
-          <p>CSV, AutoEq or squig. Attune voice-matches to an imported curve exactly as it would to a bundled one. Free, permanently, and it will not become a paid feature.</p>
+          <p>CSV, AutoEq or squig. Attune voice-matches to an imported curve exactly as it would to a bundled one. Already have an AutoEq preset? Load it, or paste its lines, and compare it blind against stock. Free, permanently, and neither will become a paid feature.</p>
         </div>
         <div class="card">
           <div class="n">03</div>
@@ -491,6 +492,7 @@ const faqPage = {
             <li><span class="chk">&#9670;</span> One saved sound, kept and reloaded every launch</li>
             <li><span class="chk">&#9670;</span> Six headphones, all measured in-house on our own rig</li>
             <li><span class="chk">&#9670;</span> Import your own measurements (CSV, AutoEq, squig), free, always</li>
+            <li><span class="chk">&#9670;</span> Load an AutoEq or Equalizer APO ParametricEQ preset, free, and compare it blind against stock</li>
             <li><span class="chk">&#9670;</span> The same correction engine that ships in Level</li>
           </ul>
           <Button href={APP_STORE} variant="primary">{ATTUNE.ctaLabel}</Button>
