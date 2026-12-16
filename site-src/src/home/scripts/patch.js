@@ -10,8 +10,8 @@ function size() {
 const home = () => { plug.style.transform = `translate(${end.x}px,${end.y}px) translate(-50%,-50%)`; };
 function step() {
   const a = mid.you || (mid.you = mid(you)), goal = hand || mid(at); end.x += (goal.x - end.x) * (hand ? 0.6 : 0.24); end.y += (goal.y - end.y) * (hand ? 0.6 : 0.24);
-  const d = Math.max(60, Math.hypot(end.x - a.x, end.y - a.y)), sag = (W < 761 ? 24 : 52) * u + d * 0.075; rest = (d + (2.67 * sag * sag) / d) / N; let move = Math.abs(goal.x - end.x) + Math.abs(goal.y - end.y);
-  for (let i = 1; i < N; i++) { const q = p[i], vx = (q.x - q.px) * 0.982, vy = (q.y - q.py) * 0.982; q.px = q.x; q.py = q.y; q.x += vx; q.y += vy + 0.6; move += Math.abs(vx) + Math.abs(vy); }
+  const d = Math.max(60, Math.hypot(end.x - a.x, end.y - a.y)), sag = (W < 761 ? 12 : 84) * u + d * (W < 761 ? 0.03 : 0.085); rest = (d + (2.67 * sag * sag) / d) / N; let move = Math.abs(goal.x - end.x) + Math.abs(goal.y - end.y);
+  for (let i = 1; i < N; i++) { const q = p[i], vx = (q.x - q.px) * 0.982, vy = (q.y - q.py) * 0.982; q.px = q.x; q.py = q.y; q.x += vx; q.y += vy + (W < 761 ? 0.16 : 0.6); move += Math.abs(vx) + Math.abs(vy); }
   for (let k = 0; k < 8; k++) { p[0].x = a.x; p[0].y = a.y; p[N].x = end.x; p[N].y = end.y; for (let i = 0; i < N; i++) { const A = p[i], B = p[i + 1], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1e-4, m = ((d - rest) / d) * 0.5; if (i) { A.x += dx * m; A.y += dy * m; } if (i + 1 < N) { B.x -= dx * m; B.y -= dy * m; } } }
   return move;
 }

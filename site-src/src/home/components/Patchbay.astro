@@ -1,23 +1,30 @@
 ---
-// The patchbay: a 12-jack rack panel. Jacks with a name go somewhere; the rest are empty, as on the original.
+// The patchbay: a 19 inch faceplate with mounting ears, a label strip and two rows of jacks. Named jacks go somewhere.
+// Keep a spare between named jacks so the labels have room, and keep 12 to 16 for the second row phones show.
 const J = {
   4: { name: 'Email', say: 'jamey@warrenlabs.com', href: 'mailto:jamey@warrenlabs.com' },
-  5: { name: 'Send one in', say: 'Get your headphone measured', href: '/measure/' },
-  8: { name: 'Manufacturers', say: 'Make headphones? Send me a pair to measure', href: '/loaners/' },
-  9: { name: 'makerphones', say: 'makerphones.com', href: 'https://makerphones.com' },
-  11: { name: 'LinkedIn', say: 'Find me on LinkedIn', href: 'https://www.linkedin.com/in/jameywarren' },
-  12: { name: 'GitHub', say: 'See what I’m coding on GitHub', href: 'https://github.com/jameywarren' },
+  6: { name: 'Send one in', say: 'Get your headphone measured', href: '/measure/' },
+  8: { name: 'Brands', say: 'Make headphones? Send me a pair to measure', href: '/loaners/' },
+  12: { name: 'makerphones', say: 'makerphones.com', href: 'https://makerphones.com' },
+  14: { name: 'LinkedIn', say: 'Find me on LinkedIn', href: 'https://www.linkedin.com/in/jameywarren' },
+  16: { name: 'GitHub', say: 'See what I’m coding on GitHub', href: 'https://github.com/jameywarren' },
 };
-const rest = Array.from({ length: 11 }, (_, i) => i + 2);
+const top = Array.from({ length: 15 }, (_, i) => i + 2), low = Array.from({ length: 16 }, (_, i) => i + 17);
+const spare = (n) => `Nothing on ${n}. Try another.`;
 ---
 <section class="patch" id="patch" aria-labelledby="patch-h">
-  <div class="patch-top"><h2 id="patch-h">Building something in audio? Patch in.</h2><p>Drag the plug, or pick a jack.</p></div>
+  <div class="patch-top"><h2 id="patch-h">Building something in audio? Patch in.</h2><p>I’d like to hear about it.</p></div>
   <div class="bay">
     <div class="rack">
-      <div class="jack you"><span>You</span><i></i></div>
-      {rest.map((n) => J[n]
-        ? <button type="button" class="jack" data-say={J[n].say} data-href={J[n].href} aria-pressed={n === 4 ? 'true' : 'false'}><span>{J[n].name}</span><i></i></button>
-        : <button type="button" class="jack spare" data-say={`Nothing on ${n}. Try another.`} aria-label={`Jack ${n}, empty`} aria-pressed="false"><span>{n}</span><i></i></button>)}
+      <div class="ear" aria-hidden="true"><b></b><b></b></div>
+      <div class="points">
+        <div class="jack you"><span>You</span><i></i></div>
+        {top.map((n) => J[n]
+          ? <button type="button" class="jack" data-say={J[n].say} data-href={J[n].href} aria-pressed={n === 4 ? 'true' : 'false'}><span>{J[n].name}</span><i></i></button>
+          : <button type="button" class="jack spare" tabindex="-1" data-say={spare(n)} aria-label={`Jack ${n}, empty`} aria-pressed="false"><span>{n}</span><i></i></button>)}
+        {low.map((n) => <button type="button" class="jack spare low" tabindex="-1" data-say={spare(n)} aria-label={`Jack ${n}, empty`} aria-pressed="false"><i></i></button>)}
+      </div>
+      <div class="ear" aria-hidden="true"><b></b><b></b></div>
     </div>
     <canvas aria-hidden="true"></canvas><b class="plug" aria-hidden="true"></b>
   </div>

@@ -11,21 +11,21 @@ import { TOOLS } from '../home/data/site.js';
 <main id="main">
 <Cup story>
   <h1>I’m building a headphone.</h1>
-  <p class="lede">I’m Jamey Warren, and Warren Labs is my audio lab in Livingston, Montana.</p>
+  <p class="lede">Warren Labs is my audio lab in Livingston, Montana. This is the mockup.</p>
 </Cup>
 
+<section class="why" id="about">
+  <img src="/assets/photo-desk.jpg" width="1440" height="786" alt="Jamey Warren at the desk in the studio, with guitars, drums and monitors around it" loading="lazy" />
+  <div class="why-text"><p class="say-it">You can get much better sound from headphones than from speakers, for a lot less money, and take it anywhere you go.</p>
+  <div class="tale"><p>The first pair I bought was the Grado SR60. They sounded awesome, but they weren’t very comfortable, and they weren’t great for recording. I had to go back and buy the Sony 7506.</p>
+  <p><b>Jamey Warren</b><a class="quiet" href="/about/">More about me</a></p></div></div>
+</section>
 
 <AttuneAB />
 <Bench />
 
-<section class="tools" id="tools"><h2 class="sr">The rest of the tools</h2>
+<section class="tools" id="tools"><h2>More from the lab</h2>
   <ul>{TOOLS.map((t) => <li><a href={t.href}><h3>{t.name}</h3><p>{t.line}</p><p class="meta">{t.where}<b>{t.price}</b></p></a></li>)}</ul>
-</section>
-
-<section class="who" id="about">
-  <img src="/assets/photo-desk.jpg" width="1440" height="786" alt="Jamey Warren at the desk in the studio, with guitars, drums and monitors around it" loading="lazy" />
-  <div class="who-text"><h2>Jamey Warren</h2>
-  <div><p class="big">I was the first employee at Grace Design, and later President and CEO of HeadRoom. Now I run this bench in Livingston.</p><a class="quiet" href="/about/">More about me</a></div></div>
 </section>
 
 <Patchbay />

@@ -37,5 +37,3 @@ export const PARTS = [
   { id: 'pad', name: 'Sheepskin ear pad', line: 'The part that sits against your head.' },
 ];
 
-/** The line over the back switch at the end of the scroll. */
-export const BACKS = 'One with an open back, one with a closed back.';

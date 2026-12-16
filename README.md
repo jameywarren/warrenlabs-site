@@ -39,7 +39,7 @@ Since 2026-12-15 these are Astro pages with their own header and footer, in `sit
 |---|---|
 | How much text the homepage carries | Keep it to one line a section. Details belong on their own page (Jamey, 2026-12-15). Write what a visitor cares about, not how a part is fastened (2026-12-16) |
 | Status, stages, build log, what isn't settled, part names | `src/home/data/headphone.js` |
-| The 3D cup | Run `npm run model` in the monorepo's `designs/site-home-2026-12/`, copy `public/cup.glb` to `site-src/public/home/` |
+| The 3D cup | Run `npm run model` in the monorepo's `designs/site-home-2026-12/`, it writes `cup.glb` and `frame.glb` (headband) to `site-src/public/home/` |
 | A picture is ready | `site-src/public/home/`, then `src/home/data/pictures.js` |
 | Prices, store links, footer | The data files they already live in. Nothing is typed twice |
 | Where the patchbay jacks go | `src/home/components/Patchbay.astro` |

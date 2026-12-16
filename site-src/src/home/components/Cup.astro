@@ -1,21 +1,21 @@
 ---
 // The live 3D cup. story: the homepage version that moves with the scroll. Without it: the hands-on version with a slider.
-import { PARTS, BACKS } from '../data/headphone.js';
+import { PARTS } from '../data/headphone.js';
 const { story = false } = Astro.props;
 ---
 <section class:list={['cup', story && 'story']} id="cup" aria-label="The headphone, part by part">
   <div class="stage">
     {story && <canvas class="waves" aria-hidden="true"></canvas>}
-    <canvas class="model" role="img" aria-label={`One ear cup that comes apart into ${PARTS.length} pieces`}></canvas>
+    <canvas class="model" role="img" aria-label={story ? 'A mockup of the headphone with slatted walnut cups and a leather headband' : `One ear cup that comes apart into ${PARTS.length} pieces`}></canvas>
     <ul class="labels">{PARTS.map((p) => <li data-lift={p.lift ? '' : undefined}><button type="button" data-k={p.id} aria-pressed="false">{p.name}</button></li>)}</ul>
     {story && <div class="beat first" data-beat="0"><slot /></div>}
-    <div class="tellme"><p class="say" aria-live="polite">Pick a part to see what it does.</p>
+    <div class="tellme"><p class="say" aria-live="polite">{story ? 'Everything in one cup.' : 'Pick a part to see what it does.'}</p>
+      {story && <a class="quiet build" href="/headphone/">Follow the build</a>}
       {!story && <div class="pull"><label for="p">Pull it apart</label><input id="p" type="range" min="0" max="100" value="100" aria-valuetext="Apart" /></div>}
     </div>
-    <div class:list={[story ? 'beat' : 'backs-only']} data-beat="1">{story && <h2>{BACKS}</h2>}
+    {!story && <div class="backs-only">
       <fieldset><legend>Choose the back</legend><label><input type="radio" name="b" value="open" checked /><span>Open back</span></label><label><input type="radio" name="b" value="closed" /><span>Closed back</span></label></fieldset>
-      {story && <a class="quiet" href="/headphone/">Follow the build</a>}
-    </div>
+    </div>}
   </div>
 </section>
 <script type="application/json" id="parts-data" set:html={JSON.stringify(PARTS)} />
