@@ -2,10 +2,10 @@
 import { CURVES } from '../data/site.js';
 ---
 <section class="bench" id="bench" aria-labelledby="bench-h">
-  <div class="bench-top"><h2 id="bench-h">Measured on my bench.</h2><p>Pick a headphone.</p></div>
+  <div class="bench-top"><h2 id="bench-h">Compare headphones I’ve measured.</h2><p>Pick one, or run along the line to read it.</p></div>
   <div class="plot"><svg role="img" aria-label="Frequency response graph"><g class="grid"></g><g class="all"></g><path class="now" /><line class="hair" /><circle class="dot" r="6" /></svg><p class="read" aria-hidden="true"></p><p class="none">Nothing here yet. The headphone I’m building gets measured on this same bench.</p></div>
   <ul class="cans">{CURVES.cans.map((c, i) => <li><button type="button" data-i={i} aria-pressed={i === 1 ? 'true' : 'false'}><small>{c.brand}</small>{c.name}</button></li>)}<li><button type="button" data-i="-1" aria-pressed="false"><small>Warren Labs</small>Mine</button></li></ul>
-  <div class="bench-foot"><p>One pair of each, lined up at 1 kHz.</p><p><a class="quiet" href="/graphs/">Compare them all</a><a class="quiet" href="/method/">How I measure</a></p></div>
+  <div class="bench-foot"><p><a class="quiet" href="/graphs/">Compare them all</a><a class="quiet" href="/method/">How I measure</a></p></div>
   <script type="application/json" id="curves" set:html={JSON.stringify(CURVES)} />
 </section>
 <script>import '../scripts/bench.js';</script>

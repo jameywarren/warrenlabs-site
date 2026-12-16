@@ -4,16 +4,14 @@ import Cup from '../home/components/Cup.astro';
 import AttuneAB from '../home/components/AttuneAB.astro';
 import Patchbay from '../home/components/Patchbay.astro';
 import Bench from '../home/components/Bench.astro';
-import { PARTS } from '../home/data/headphone.js';
 import ld from '../home/data/home-ld.json';
 import { TOOLS } from '../home/data/site.js';
-const count = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][PARTS.length];
 ---
 <Base ld={ld} title="Warren Labs: a headphone in progress, and the tools behind it" description="Jamey Warren's audio lab in Livingston, Montana. A headphone in progress, published headphone measurements, and the Attune, Caliper and Proof apps.">
 <main id="main">
 <Cup story>
-  <h1>The headphone I’m building, in {count} pieces.</h1>
-  <p class="lede">Warren Labs is Jamey Warren’s audio lab in Livingston, Montana.</p>
+  <h1>I’m building a headphone.</h1>
+  <p class="lede">I’m Jamey Warren, and Warren Labs is my audio lab in Livingston, Montana.</p>
 </Cup>
 
 

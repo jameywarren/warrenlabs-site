@@ -25,8 +25,7 @@ export const OPEN = [
 ];
 
 /**
- * The parts in the pull-apart view, outside to inside. The headline counts this list.
- * The ids match the groups in src/scripts/cup.js. `up: true` puts the label above the part.
+ * The parts in the pull-apart view, outside to inside. The ids match the groups in src/scripts/cup.js. `up: true` puts the label above the part.
  */
 export const PARTS = [
   { id: 'back', name: 'Slatted walnut back', line: 'The slots leave the back of the cup open.', closed: { name: 'Walnut dome', line: 'Closes the back of the cup. It fits the same cup as the slatted one.' } },
@@ -38,9 +37,5 @@ export const PARTS = [
   { id: 'pad', name: 'Sheepskin ear pad', line: 'The part that sits against your head.' },
 ];
 
-/** What the homepage says as the camera moves in. One short screen each. */
-export const CLOSEUPS = {
-  ring: { title: 'Four screws hold the driver.', text: 'The ring presses it evenly all the way round.' },
-  vents: { title: 'The bass is tuned with cloth.', text: 'It covers the small holes beside the driver.' },
-  backs: { title: 'One cup, two backs.', text: '' },
-};
+/** The line over the back switch at the end of the scroll. */
+export const BACKS = 'Wear it open or closed.';

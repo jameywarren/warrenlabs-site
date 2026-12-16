@@ -17,10 +17,10 @@ export const NAV = [
 const soft = (s) => s.toLowerCase().replace(/\b(app store|mac)\b/g, (m) => ({ 'app store': 'App Store', mac: 'Mac' })[m]).replace(/^./, (c) => c.toUpperCase());
 const level = plugins.plugins.find((p) => p.slug === 'level');
 export const TOOLS = [
-  { name: CALIPER.name, href: CALIPER.page, line: 'Measures headphones. This bench runs on it.', where: CALIPER.platforms, price: soft(CALIPER.price) },
-  { name: PROOF.name, href: PROOF.page, line: 'Measures audio gear.', where: PROOF.platforms, price: soft(PROOF.price.split(' · ')[0]) },
-  { name: level.name, href: '/plugins/level/', line: 'Headphone correction for your DAW.', where: 'Mac plugin', price: '$' + level.price },
-  { name: plugins.wholeLab.name, href: '/plugins/', line: plugins.wholeLab.tagline, where: 'Mac plugins, public beta', price: '$' + plugins.wholeLab.price },
+  { name: CALIPER.name, href: CALIPER.page, line: 'Measure your own headphones.', where: CALIPER.platforms, price: soft(CALIPER.price) },
+  { name: PROOF.name, href: PROOF.page, line: 'Measure your audio gear.', where: PROOF.platforms, price: soft(PROOF.price.split(' · ')[0]) },
+  { name: level.name, href: '/plugins/level/', line: 'Correct your headphones inside your DAW.', where: 'Mac plugin', price: '$' + level.price },
+  { name: plugins.wholeLab.name, href: '/plugins/', line: `${plugins.wholeLab.members.length} plugins in one install.`, where: 'Mac plugins, public beta', price: '$' + plugins.wholeLab.price },
 ];
 /** The published measurements, straight from the file the live graphs use. */
 export const CURVES = { hz: GRID_HZ, cans: MEASUREMENTS.map((m) => ({ id: m.id, brand: m.b, name: m.n, db: m.db })) };

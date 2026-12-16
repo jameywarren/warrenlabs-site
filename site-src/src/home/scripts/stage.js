@@ -7,20 +7,26 @@ const labels = parts.map((p) => { const b = $(`[data-k=${p.id}]`); return { p, b
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, narrow = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)');
 // Where the camera is at each point of the scroll. at: 0 is the top of the section, 1 the end.
 const WIDE = [
-  [0, { apart: 0, clearA: 0, clearB: 0, zoom: 1.72, az: -50, el: 13, look: 0, shiftX: 0.27, shiftY: 0.045 }], [0.06, { apart: 0, clearA: 0, clearB: 0, zoom: 1.72, az: -50, el: 13, look: 0, shiftX: 0.27, shiftY: 0.045 }],
-  [0.26, { apart: 1, clearA: 0, clearB: 0, zoom: 0.9, az: -33, el: 14, look: 3, shiftX: 0, shiftY: -0.02 }], [0.4, { apart: 1, clearA: 0, clearB: 0, zoom: 0.9, az: -30, el: 14, look: 3, shiftX: 0, shiftY: -0.02 }],
-  [0.52, { apart: 1, clearA: 250, clearB: 0, zoom: 2.9, az: -38, el: 10, look: -4, shiftX: 0.2, shiftY: 0 }], [0.62, { apart: 1, clearA: 250, clearB: 0, zoom: 3.05, az: -30, el: 8, look: -2, shiftX: 0.2, shiftY: 0 }],
-  [0.72, { apart: 1, clearA: 250, clearB: 250, zoom: 2.35, az: -14, el: 12, look: 88, shiftX: 0.2, shiftY: 0 }], [0.8, { apart: 1, clearA: 250, clearB: 250, zoom: 2.5, az: -24, el: 14, look: 84, shiftX: 0.2, shiftY: 0 }],
-  [0.92, { apart: 0, clearA: 0, clearB: 0, zoom: 1.8, az: -50, el: 13, look: 0, shiftX: 0.23, shiftY: 0 }], [1, { apart: 0, clearA: 0, clearB: 0, zoom: 1.8, az: -46, el: 13, look: 0, shiftX: 0.23, shiftY: 0 }],
+  [0, { apart: 0, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 1.72, az: -50, el: 13, look: 0, shiftX: 0.27, shiftY: 0.045, roll: 0 }],
+  [0.07, { apart: 0, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 1.72, az: -50, el: 13, look: 0, shiftX: 0.27, shiftY: 0.045, roll: 0 }],
+  [0.32, { apart: 1, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 0.9, az: -33, el: 14, look: 3, shiftX: 0, shiftY: -0.02, roll: 0 }],
+  [0.53, { apart: 1, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 0.9, az: -30, el: 14, look: 3, shiftX: 0, shiftY: -0.02, roll: 0 }],
+  [0.68, { apart: 1, clearA: 250, clearB: 0, clearC: 300, clearD: 300, zoom: 2.25, az: -40, el: 10, look: 10, shiftX: 0.065, shiftY: 0, roll: 0 }],
+  [0.74, { apart: 1, clearA: 250, clearB: 0, clearC: 300, clearD: 300, zoom: 2.35, az: -32, el: 8, look: 10, shiftX: 0.065, shiftY: 0, roll: 0 }],
+  [0.92, { apart: 0, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 1.8, az: -50, el: 13, look: 0, shiftX: 0.23, shiftY: 0, roll: 0 }],
+  [1, { apart: 0, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 1.8, az: -46, el: 13, look: 0, shiftX: 0.23, shiftY: 0, roll: 0 }],
 ];
 const TALL = [
-  [0, { apart: 0, clearA: 0, clearB: 0, zoom: 2.5, az: -48, el: 13, look: 0, shiftX: 0.02, shiftY: 0.17, roll: 0, clearC: 0, clearD: 0 }], [0.06, { apart: 0, clearA: 0, clearB: 0, zoom: 2.5, az: -48, el: 13, look: 0, shiftX: 0.02, shiftY: 0.17, roll: 0, clearC: 0, clearD: 0 }],
-  [0.26, { apart: 1, clearA: 0, clearB: 0, zoom: 0.9, az: -14, el: 28, look: 8, shiftX: -0.22, shiftY: -0.035, roll: 1, clearC: 0, clearD: 0 }], [0.4, { apart: 1, clearA: 0, clearB: 0, zoom: 0.9, az: -10, el: 28, look: 8, shiftX: -0.22, shiftY: -0.035, roll: 1, clearC: 0, clearD: 0 }],
-  [0.52, { apart: 1, clearA: 250, clearB: 0, zoom: 2.3, az: -16, el: 30, look: 4, shiftX: 0, shiftY: -0.19, roll: 1, clearC: 300, clearD: 300 }], [0.62, { apart: 1, clearA: 250, clearB: 0, zoom: 2.4, az: -8, el: 27, look: 4, shiftX: 0, shiftY: -0.19, roll: 1, clearC: 300, clearD: 300 }],
-  [0.72, { apart: 1, clearA: 250, clearB: 250, zoom: 2, az: -10, el: 34, look: 78, shiftX: 0, shiftY: -0.19, roll: 1, clearC: 0, clearD: 300 }], [0.8, { apart: 1, clearA: 250, clearB: 250, zoom: 2.1, az: -16, el: 36, look: 78, shiftX: 0, shiftY: -0.19, roll: 1, clearC: 0, clearD: 300 }],
-  [0.92, { apart: 0, clearA: 0, clearB: 0, zoom: 2.4, az: -48, el: 13, look: 0, shiftX: 0.02, shiftY: -0.14, roll: 0, clearC: 0, clearD: 0 }], [1, { apart: 0, clearA: 0, clearB: 0, zoom: 2.4, az: -44, el: 13, look: 0, shiftX: 0.02, shiftY: -0.14, roll: 0, clearC: 0, clearD: 0 }],
+  [0, { apart: 0, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 2.5, az: -48, el: 13, look: 0, shiftX: 0.02, shiftY: 0.17, roll: 0 }],
+  [0.07, { apart: 0, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 2.5, az: -48, el: 13, look: 0, shiftX: 0.02, shiftY: 0.17, roll: 0 }],
+  [0.32, { apart: 1, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 0.9, az: -14, el: 28, look: 8, shiftX: -0.22, shiftY: -0.035, roll: 1 }],
+  [0.53, { apart: 1, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 0.9, az: -10, el: 28, look: 8, shiftX: -0.22, shiftY: -0.035, roll: 1 }],
+  [0.68, { apart: 1, clearA: 250, clearB: 0, clearC: 300, clearD: 300, zoom: 1.9, az: -16, el: 30, look: 10, shiftX: 0, shiftY: 0.05, roll: 1 }],
+  [0.74, { apart: 1, clearA: 250, clearB: 0, clearC: 300, clearD: 300, zoom: 2, az: -8, el: 27, look: 10, shiftX: 0, shiftY: 0.05, roll: 1 }],
+  [0.92, { apart: 0, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 2.4, az: -48, el: 13, look: 0, shiftX: 0.02, shiftY: -0.14, roll: 0 }],
+  [1, { apart: 0, clearA: 0, clearB: 0, clearC: 0, clearD: 0, zoom: 2.4, az: -44, el: 13, look: 0, shiftX: 0.02, shiftY: -0.14, roll: 0 }],
 ];
-const SHOW = [[-1, 0.09], [0.24, 0.43], [0.49, 0.64], [0.69, 0.82], [0.9, 2]];
+const SHOW = [[-1, 0.1], [0.88, 2]];
 const ease = (t) => t * t * (3 - 2 * t);
 function at(K, p) {
   let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++;
@@ -59,7 +65,7 @@ function frame() {
 }
 function place() {
   if (still) $('.labels').style.top = canvas.offsetTop + 'px';
-  const apart = cup.S.apart > 0.94 && (!story || still || (pos > 0.22 && pos < 0.43)); sec.classList.toggle('apart', apart);
+  const apart = cup.S.apart > 0.94 && (!story || still || (pos > 0.27 && pos < 0.57)); sec.classList.toggle('apart', apart);
   if (apart) {
     const tall = cup.S.roll > 0.5; let prev = -99;
     for (const { p, b, li } of labels) {

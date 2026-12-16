@@ -1,6 +1,6 @@
 ---
 // The live 3D cup. story: the homepage version that moves with the scroll. Without it: the hands-on version with a slider.
-import { PARTS, CLOSEUPS as C } from '../data/headphone.js';
+import { PARTS, BACKS } from '../data/headphone.js';
 const { story = false } = Astro.props;
 ---
 <section class:list={['cup', story && 'story']} id="cup" aria-label="The headphone, part by part">
@@ -12,11 +12,7 @@ const { story = false } = Astro.props;
     <div class="tellme"><p class="say" aria-live="polite">Pick a part to see what it does.</p>
       {!story && <div class="pull"><label for="p">Pull it apart</label><input id="p" type="range" min="0" max="100" value="100" aria-valuetext="Apart" /></div>}
     </div>
-    {story && <>
-      <div class="beat" data-beat="2"><h2>{C.ring.title}</h2><p>{C.ring.text}</p></div>
-      <div class="beat" data-beat="3"><h2>{C.vents.title}</h2><p>{C.vents.text}</p></div>
-    </>}
-    <div class:list={[story ? 'beat' : 'backs-only']} data-beat="4">{story && <><h2>{C.backs.title}</h2>{C.backs.text && <p>{C.backs.text}</p>}</>}
+    <div class:list={[story ? 'beat' : 'backs-only']} data-beat="1">{story && <h2>{BACKS}</h2>}
       <fieldset><legend>Choose the back</legend><label><input type="radio" name="b" value="open" checked /><span>Open back</span></label><label><input type="radio" name="b" value="closed" /><span>Closed back</span></label></fieldset>
       {story && <a class="quiet" href="/headphone/">Follow the build</a>}
     </div>
