@@ -38,4 +38,4 @@ export const PARTS = [
 ];
 
 /** The line over the back switch at the end of the scroll. */
-export const BACKS = 'Wear it open or closed.';
+export const BACKS = 'One with an open back, one with a closed back.';

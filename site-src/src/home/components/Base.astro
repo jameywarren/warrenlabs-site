@@ -14,7 +14,7 @@ const here = Astro.url.pathname;
 <link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" type="image/svg+xml" href="/assets/brand/svg/wl-favicon_black_32.svg" /><link rel="icon" type="image/svg+xml" href="/assets/brand/svg/wl-favicon_white_32.svg" media="(prefers-color-scheme: dark)" /><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/png/wl-favicon_black_32.png" /><link rel="apple-touch-icon" href="/assets/brand/png/wl-appicon_amber-graphite_180.png" /><link rel="manifest" href="/site.webmanifest" />
 {ANALYTICS.enabled && <script is:inline async src={ANALYTICS.src}></script><script is:inline>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>}
 {ld && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />}
-<script is:inline>(function(){var s;try{s=localStorage.getItem('wl-theme')}catch(e){}var h=/mode=(dark|light)/.exec(location.hash);document.documentElement.dataset.theme=h?h[1]:s||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})()</script>
+<script is:inline>(function(){var s;try{s=localStorage.getItem('wl-theme')}catch(e){}var h=/mode=(dark|light)/.exec(location.hash);document.documentElement.dataset.theme=h?h[1]:s==='light'?'light':'dark'})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Archivo:wght@400;500;600&display=swap" />
 </head>
