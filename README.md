@@ -9,9 +9,9 @@ GitHub Pages serves static files, so everything here is committed HTML. It comes
 
 | Rendered by | Pages |
 |---|---|
-| Hand-written HTML in this repo | `/`, `/design-review/`, `/404.html`, `/changes/` |
+| Hand-written HTML in this repo | `/design-review/`, `/404.html`, `/changes/` |
 | Hand-written text in this repo | `/robots.txt`, `/llms.txt` (a link-first map of the site for language models: links only, no prices, versions or counts, so it cannot go stale) |
-| Astro, in `site-src/` | `/attune`, `/learn` + 16 articles, `/products/*` (40), `/collections/headphones`, `/graphs`, `/measure`, `/support`, `/privacy` |
+| Astro, in `site-src/` | `/`, `/headphone`, `/about` (parts in `site-src/src/home/`, see below), `/attune`, `/learn` + 16 articles, `/products/*` (40), `/collections/headphones`, `/graphs`, `/measure`, `/support`, `/privacy` |
 
 A third renderer lives in the monorepo: `tools/gen_site.py` generates `/plugins` and rsyncs it here.
 
@@ -30,6 +30,19 @@ Warren Labs mark path. All three renderers read it, so the header cannot drift b
 - `gen_site.py` in the monorepo reads the same JSON
 
 Edit `nav.json`. Never hand-edit a header or footer in a page.
+
+## The homepage, /headphone and /about
+
+Since 2026-12-15 these are Astro pages with their own header and footer, in `site-src/src/home/`.
+
+| What changed | Edit |
+|---|---|
+| How much text the homepage carries | Keep it to one line a section. Details belong on their own page (Jamey, 2026-12-15) |
+| Status, stages, build log, what isn't settled, part names | `src/home/data/headphone.js` |
+| The 3D cup | Run `npm run model` in the monorepo's `designs/site-home-2026-12/`, copy `public/cup.glb` to `site-src/public/home/` |
+| A picture is ready | `site-src/public/home/`, then `src/home/data/pictures.js` |
+| Prices, store links, footer | The data files they already live in. Nothing is typed twice |
+| Where the patchbay jacks go | `src/home/components/Patchbay.astro` |
 
 ## Identity
 
@@ -56,13 +69,10 @@ the rigs has not been measured and a cross-fixture difference cannot be quoted.
 ## Structure
 
 ```
-index.html            the homepage (hero, rack, projects, about, offer, contact)
+index.html            the homepage, built from site-src/src/pages/index.astro
 design-review/        the fixed-fee offer page
 404.html
 css/styles.css        styling for the hand-written pages
-js/wl-app.js          oscilloscope, rack, unit overlays
-js/wl-eq1.js          playable EQ + crossfeed demo (Web Audio)
-js/wl-patchbay.js     patchbay cable physics
 site-src/             Astro source for everything else (see above)
 plugins/              generated in the monorepo by tools/gen_site.py, rsynced here
 changes/              landing page for the Changes iOS app

@@ -1,0 +1,19 @@
+---
+import Base from '../../home/components/Base.astro';
+import Cup from '../../home/components/Cup.astro';
+import Shot from '../../home/components/Shot.astro';
+import { STATUS, STAGES, LOG, OPEN } from '../../home/data/headphone.js';
+const word = { done: 'Done', now: 'Now', next: 'Next' };
+const day = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const log = [...LOG].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="The headphone: build log | Warren Labs" description={`A headphone in progress from Warren Labs in Livingston, Montana. ${STATUS}`}>
+<main id="main">
+<section class="intro"><h1>A headphone, built in the open.</h1><p class="big">{STATUS} One cup takes two backs: the slatted one leaves it open, and the dome closes it.</p></section>
+<Cup />
+<ol class="steps" aria-label="Where the build stands">{STAGES.map((s) => <li class={s.state}><span>{word[s.state]}</span><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
+<section class="log"><h2>Build log</h2><ol>{log.map((e) => <li><time datetime={e.date}>{day(e.date)}</time><h3>{e.title}</h3><p>{e.text}</p>{e.picture && <Shot id={e.picture} />}</li>)}</ol></section>
+{OPEN.length > 0 && <section class="log"><h2>Not settled yet</h2><ul>{OPEN.map((o) => <li><h3>{o}</h3></li>)}</ul></section>}
+<section class="end"><h2>Want to hear how it goes?</h2><p>Email me and I’ll write when there’s something to show.</p><a href="mailto:jamey@warrenlabs.com?subject=The%20headphone">jamey@warrenlabs.com</a></section>
+</main>
+</Base>

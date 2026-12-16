@@ -1,0 +1,26 @@
+---
+// The live 3D cup. story: the homepage version that moves with the scroll. Without it: the hands-on version with a slider.
+import { PARTS, CLOSEUPS as C } from '../data/headphone.js';
+const { story = false } = Astro.props;
+---
+<section class:list={['cup', story && 'story']} id="cup" aria-label="The headphone, part by part">
+  <div class="stage">
+    {story && <canvas class="waves" aria-hidden="true"></canvas>}
+    <canvas class="model" role="img" aria-label={`One ear cup that comes apart into ${PARTS.length} pieces`}></canvas>
+    <ul class="labels">{PARTS.map((p) => <li data-lift={p.lift ? '' : undefined}><button type="button" data-k={p.id} aria-pressed="false">{p.name}</button></li>)}</ul>
+    {story && <div class="beat first" data-beat="0"><slot /></div>}
+    <div class="tellme"><p class="say" aria-live="polite">Pick a part to see what it does.</p>
+      {!story && <div class="pull"><label for="p">Pull it apart</label><input id="p" type="range" min="0" max="100" value="100" aria-valuetext="Apart" /></div>}
+    </div>
+    {story && <>
+      <div class="beat" data-beat="2"><h2>{C.ring.title}</h2><p>{C.ring.text}</p></div>
+      <div class="beat" data-beat="3"><h2>{C.vents.title}</h2><p>{C.vents.text}</p></div>
+    </>}
+    <div class:list={[story ? 'beat' : 'backs-only']} data-beat="4">{story && <><h2>{C.backs.title}</h2>{C.backs.text && <p>{C.backs.text}</p>}</>}
+      <fieldset><legend>Choose the back</legend><label><input type="radio" name="b" value="open" checked /><span>Open back</span></label><label><input type="radio" name="b" value="closed" /><span>Closed back</span></label></fieldset>
+      {story && <a class="quiet" href="/headphone/">Follow the build</a>}
+    </div>
+  </div>
+</section>
+<script type="application/json" id="parts-data" set:html={JSON.stringify(PARTS)} />
+<script>import '../scripts/stage.js';</script>

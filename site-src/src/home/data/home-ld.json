@@ -1,0 +1,142 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://warrenlabs.com/#organization",
+   "name": "Warren Labs",
+   "legalName": "Free River Studios LLC",
+   "url": "https://warrenlabs.com",
+   "logo": "https://warrenlabs.com/assets/brand/png/wl-mark_amber_512.png",
+   "description": "Jamey Warren's audio lab in Livingston, Montana: published headphone measurements, the Attune, Caliper and Proof apps, and audio plugins.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Livingston",
+    "addressRegion": "MT",
+    "addressCountry": "US"
+   },
+   "founder": {
+    "@id": "https://warrenlabs.com/#jamey"
+   },
+   "sameAs": [
+    "https://apps.apple.com/us/developer/warren-labs/id6792763836",
+    "https://github.com/jameywarren",
+    "https://www.linkedin.com/in/jameywarren"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://warrenlabs.com/#website",
+   "url": "https://warrenlabs.com",
+   "name": "Warren Labs",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://warrenlabs.com/#organization"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://warrenlabs.com/#jamey",
+   "name": "Jamey Warren",
+   "url": "https://warrenlabs.com",
+   "jobTitle": "Founder",
+   "description": "Founder of Warren Labs. First employee at Grace Design (1997 to 2001). At HeadRoom, sales through VP of Operations (2003 to 2007), then President and CEO (2012 to 2017). Author of The Art and Science of Headphone Design.",
+   "knowsAbout": [
+    "headphone measurement",
+    "headphone design",
+    "audio product development"
+   ],
+   "worksFor": {
+    "@id": "https://warrenlabs.com/#organization"
+   },
+   "sameAs": [
+    "https://github.com/jameywarren",
+    "https://www.linkedin.com/in/jameywarren"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://warrenlabs.com/#webpage",
+   "url": "https://warrenlabs.com/",
+   "name": "Warren Labs: a headphone in progress, and the tools behind it",
+   "isPartOf": {
+    "@id": "https://warrenlabs.com/#website"
+   },
+   "about": {
+    "@id": "https://warrenlabs.com/#organization"
+   },
+   "mainEntity": {
+    "@id": "https://warrenlabs.com/#organization"
+   },
+   "hasPart": [
+    {
+     "@id": "https://warrenlabs.com/attune/#app"
+    },
+    {
+     "@id": "https://warrenlabs.com/caliper/#app"
+    },
+    {
+     "@id": "https://warrenlabs.com/proof/#app"
+    },
+    {
+     "@id": "https://warrenlabs.com/#book"
+    }
+   ]
+  },
+  {
+   "@type": "Book",
+   "@id": "https://warrenlabs.com/#book",
+   "name": "The Art and Science of Headphone Design",
+   "author": {
+    "@id": "https://warrenlabs.com/#jamey"
+   },
+   "image": "https://warrenlabs.com/assets/book-cover.jpg",
+   "url": "https://www.amazon.com/dp/B0H6XWXM4C",
+   "bookFormat": "https://schema.org/EBook",
+   "isbn": "979-8-9968299-1-0",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://warrenlabs.com/attune/#app",
+   "name": "Attune",
+   "url": "https://warrenlabs.com/attune/",
+   "sameAs": [
+    "https://apps.apple.com/app/attune-headphone-eq/id6792873303"
+   ],
+   "applicationCategory": "MultimediaApplication",
+   "author": {
+    "@id": "https://warrenlabs.com/#jamey"
+   },
+   "publisher": {
+    "@id": "https://warrenlabs.com/#organization"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://warrenlabs.com/caliper/#app",
+   "name": "Caliper",
+   "url": "https://warrenlabs.com/caliper/",
+   "sameAs": [
+    "https://apps.apple.com/app/caliper-headphone-measurement/id6813610070"
+   ],
+   "applicationCategory": "MultimediaApplication",
+   "publisher": {
+    "@id": "https://warrenlabs.com/#organization"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://warrenlabs.com/proof/#app",
+   "name": "Proof",
+   "url": "https://warrenlabs.com/proof/",
+   "sameAs": [
+    "https://apps.apple.com/app/proof-audio-analyzer/id6813702023"
+   ],
+   "applicationCategory": "MultimediaApplication",
+   "publisher": {
+    "@id": "https://warrenlabs.com/#organization"
+   }
+  }
+ ]
+}

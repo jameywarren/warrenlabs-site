@@ -1,0 +1,21 @@
+---
+// The patchbay. Each jack is a real destination; the big link below follows the cable.
+const JACKS = [
+  { name: 'Email', say: 'jamey@warrenlabs.com', href: 'mailto:jamey@warrenlabs.com' },
+  { name: 'Send a headphone', say: 'Send me your pair', href: '/measure/' },
+  { name: 'For makers', say: 'Lend me one you make', href: '/loaners/' },
+  { name: 'makerphones', say: 'makerphones.com', href: 'https://makerphones.com' },
+  { name: 'LinkedIn', say: 'jameywarren on LinkedIn', href: 'https://www.linkedin.com/in/jameywarren' },
+  { name: 'GitHub', say: 'jameywarren on GitHub', href: 'https://github.com/jameywarren' },
+];
+---
+<section class="patch" id="patch" aria-labelledby="patch-h">
+  <div class="patch-top"><h2 id="patch-h">Building something in audio? Patch in.</h2><p>Drag the plug, or pick a jack.</p></div>
+  <div class="bay">
+    <div class="jack you"><i></i><span>You</span></div>
+    {JACKS.map((j, n) => <button type="button" class="jack" data-say={j.say} data-href={j.href} aria-pressed={n === 0 ? 'true' : 'false'}><i></i><span>{j.name}</span></button>)}
+    <canvas aria-hidden="true"></canvas><b class="plug" aria-hidden="true"></b>
+  </div>
+  <p class="patched" aria-live="polite"><a href={JACKS[0].href}>{JACKS[0].say}</a></p>
+</section>
+<script>import '../scripts/patch.js';</script>

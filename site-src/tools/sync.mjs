@@ -54,9 +54,11 @@ const ROUTES = [
   // printed paper: if either is missing from this list it 404s at the show, silently, per the
   // warning above.
   'canjam', 'card',
+  'about',
+  'headphone', // the build log for the headphone, linked from the homepage
 ];
 // Astro's hashed asset bundle, plus the audio the Attune demos play.
-const ASSETS = ['_astro', 'audio', 'wl'];   // wl/ = vendored wl-web runtime (wl-plot.js)
+const ASSETS = ['_astro', 'audio', 'wl', 'home'];   // wl/ = vendored wl-web runtime (wl-plot.js)
 
 const exists = async (p) => {
   try {
@@ -97,9 +99,12 @@ async function main() {
     console.log(`sync: ${f}`);
   }
 
-  // Guardrail: never let the Astro build's own index.html or 404.html reach the root, where they
-  // would replace the hand-written homepage and error page.
-  for (const f of ['index.html', '404.html']) {
+  // The homepage is an Astro page since 2026-12-15 (src/pages/index.astro, parts in src/home/).
+  await cp(join(DIST, 'index.html'), join(ROOT, 'index.html'));
+  console.log('sync: index.html');
+
+  // Guardrail: never let the Astro build's own 404.html replace the hand-written error page.
+  for (const f of ['404.html']) {
     const stray = join(DIST, f);
     if (await exists(stray)) {
       const rootFile = join(ROOT, f);

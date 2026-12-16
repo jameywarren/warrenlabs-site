@@ -67,7 +67,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // theme. But pinning the whole PAGE was the wrong granularity — those are two sections, so they
 // are now DARK ISLANDS (see .rack-zone/.contact in css/styles.css) and the page keeps its toggle.
 const PAGES = [
-  { file: 'index.html', logoHref: null, home: true },
+  // index.html left this list on 2026-12-15: it is an Astro page with its own header and footer.
   { file: '404.html', logoHref: '/' },
 ];
 

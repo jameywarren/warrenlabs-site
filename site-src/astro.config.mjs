@@ -80,7 +80,6 @@ export default defineConfig({
       // hand; everything else under /plugins and /changes is found on disk (see generatedPages).
       // A Set, because the scan also finds /changes/ (changes/index.html).
       customPages: [...new Set([
-        'https://warrenlabs.com/',
         'https://warrenlabs.com/changes/',
         // /tune is Attune's WebHID companion, vendored from attune/companion/tune.html into
         // public/. Astro does not route it, so it never reached the sitemap -- yet it is

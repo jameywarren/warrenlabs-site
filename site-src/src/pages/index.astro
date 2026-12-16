@@ -1,0 +1,35 @@
+---
+import Base from '../home/components/Base.astro';
+import Cup from '../home/components/Cup.astro';
+import AttuneAB from '../home/components/AttuneAB.astro';
+import Patchbay from '../home/components/Patchbay.astro';
+import Bench from '../home/components/Bench.astro';
+import { PARTS } from '../home/data/headphone.js';
+import ld from '../home/data/home-ld.json';
+import { TOOLS } from '../home/data/site.js';
+const count = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][PARTS.length];
+---
+<Base ld={ld} title="Warren Labs: a headphone in progress, and the tools behind it" description="Jamey Warren's audio lab in Livingston, Montana. A headphone in progress, published headphone measurements, and the Attune, Caliper and Proof apps.">
+<main id="main">
+<Cup story>
+  <h1>The headphone I’m building, in {count} pieces.</h1>
+  <p class="lede">Warren Labs is Jamey Warren’s audio lab in Livingston, Montana.</p>
+</Cup>
+
+
+<AttuneAB />
+<Bench />
+
+<section class="tools" id="tools"><h2 class="sr">The rest of the tools</h2>
+  <ul>{TOOLS.map((t) => <li><a href={t.href}><h3>{t.name}</h3><p>{t.line}</p><p class="meta">{t.where}<b>{t.price}</b></p></a></li>)}</ul>
+</section>
+
+<section class="who" id="about">
+  <img src="/assets/photo-desk.jpg" width="1440" height="786" alt="Jamey Warren at the desk in the studio, with guitars, drums and monitors around it" loading="lazy" />
+  <div class="who-text"><h2>Jamey Warren</h2>
+  <div><p class="big">I was the first employee at Grace Design, and later President and CEO of HeadRoom. Now I run this bench in Livingston.</p><a class="quiet" href="/about/">More about me</a></div></div>
+</section>
+
+<Patchbay />
+</main>
+</Base>

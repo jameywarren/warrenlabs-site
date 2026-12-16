@@ -1,0 +1,8 @@
+---
+import { PICTURES, DRAFT } from '../data/pictures.js';
+const { id, class: cls = '' } = Astro.props;
+const p = PICTURES[id];
+if (!p) throw new Error(`No picture slot called "${id}" in pictures.js`);
+---
+{p.src ? <img class:list={['shot', cls]} src={p.src} alt={p.alt} style={`aspect-ratio:${p.ratio}`} loading="lazy" />
+ : DRAFT && <div class:list={['shot', 'empty', cls]} style={`aspect-ratio:${p.ratio}`}><p><b>Picture {p.shot} to come</b>{p.wants}</p></div>}
